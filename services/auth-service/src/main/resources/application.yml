@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: auth-service
+  profiles:
+    active: local
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.OracleDialect
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:XE
+    username: auth_user
+    password: auth_password
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 60000
+      maximum-lifetime: 1800000
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: fake-google-client-id
+            client-secret: fake-google-client-secret
+            redirect-url: http://localhost:8081/auth/callback/google
+          github:
+            client-id: fake-github-client-id
+            client-secret: fake-github-client-secret
+            redirect-url: http://localhost:8081/auth/callback/github
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+info:
+  app:
+    name: Auth Service
+    description: Servicio de autenticación para Financial Cloud System
+    version: 1.0.0
+
+logging:
+  level:
+    root: INFO
+    com.financial.auth: DEBUG
+    org.hibernate.SQL: WARN
